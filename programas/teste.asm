@@ -39,6 +39,13 @@ laco:
 	sw    x22, 16(x1)
 	lui   x23, 0x12345
 	addi  x23, x23, 0x678
+	ori   x25, x2, 5
+	ori   x26, x2, -16
+	andi  x27, x4, 12
+	andi  x28, x4, -4
+	xori  x29, x4, 21
+	xori  x30, x2, -1
+	ori   x0,  x2, 123
 fim:
 	jal   x0, fim
 erro:

@@ -19,12 +19,10 @@ begin
                 ALUControl <= "0010";
             when "001" =>
                 ALUControl <= "0110";
-            when "100" =>
-                ALUControl <= "1111";
-            when others =>
+            when "010" =>
                 case funct3 is
                     when "000" =>
-                        if ALUOp = "010" and funct7(5) = '1' then
+                        if funct7(5) = '1' then
                             ALUControl <= "0110";
                         else
                             ALUControl <= "0010";
@@ -40,6 +38,23 @@ begin
                     when others =>
                         ALUControl <= "0010";
                 end case;
+            when "011" =>
+                case funct3 is
+                    when "000" =>
+                        ALUControl <= "0010";
+                    when "110" =>
+                        ALUControl <= "0001";
+                    when "111" =>
+                        ALUControl <= "0000";
+                    when "100" =>
+                        ALUControl <= "0011";
+                    when others =>
+                        ALUControl <= "0010";
+                end case;
+            when "100" =>
+                ALUControl <= "1111";
+            when others =>
+                ALUControl <= "0010";
         end case;
     end process;
 end architecture rtl;

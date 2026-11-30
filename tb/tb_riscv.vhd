@@ -60,6 +60,12 @@ begin
         confere("x22", regs(22), 77);
         confere("x23", regs(23), 16#12345678#);
         confere("x24", regs(24), 0);
+        confere("x25", regs(25), 15);
+        confere("x26", regs(26), -6);
+        confere("x27", regs(27), 12);
+        confere("x28", regs(28), 28);
+        confere("x29", regs(29), 11);
+        confere("x30", regs(30), -11);
         confere("mem[0x200C]", mem(16#200C# / 4), 30);
         confere("mem[0x2010]", mem(16#2010# / 4), 77);
 

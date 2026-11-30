@@ -33,7 +33,9 @@ begin
             EscrevePCB => EscrevePCB, EscreveReg => EscreveReg, Mem2Reg => Mem2Reg
         );
 
-    condicao   <= zero xor ir(12);
+    condicao   <= zero     when ir(14 downto 12) = "000" else
+                  not zero when ir(14 downto 12) = "001" else
+                  '0';
     escreve_pc <= EscrevePC or (EscrevePCCond and condicao);
     pc_prox    <= ula_res(31 downto 1) & '0' when OrigPC = '0' else saida_ula;
 
