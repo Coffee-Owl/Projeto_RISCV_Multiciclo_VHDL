@@ -34,6 +34,12 @@ begin
                 else
                     res <= x"00000000";
                 end if;
+            when "1000" =>
+                if unsigned(A) < unsigned(B) then
+                    res <= x"00000001";
+                else
+                    res <= x"00000000";
+                end if;
             when "1111" =>
                 res <= B;
             when others =>

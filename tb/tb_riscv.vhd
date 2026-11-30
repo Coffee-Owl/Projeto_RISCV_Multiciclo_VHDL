@@ -33,7 +33,7 @@ begin
     begin
         wait for 12 ns;
         rst <= '0';
-        wait for 3 us;
+        wait for 6 us;
 
         confere("x0",  regs(0),  0);
         confere("x1",  regs(1),  16#2000#);
@@ -66,6 +66,7 @@ begin
         confere("x28", regs(28), 28);
         confere("x29", regs(29), 11);
         confere("x30", regs(30), -11);
+        confere("x31", regs(31), 13);
         confere("mem[0x200C]", mem(16#200C# / 4), 30);
         confere("mem[0x2010]", mem(16#2010# / 4), 77);
 

@@ -18,7 +18,14 @@ begin
             when "000" =>
                 ALUControl <= "0010";
             when "001" =>
-                ALUControl <= "0110";
+                case funct3 is
+                    when "100" | "101" =>
+                        ALUControl <= "0111";
+                    when "110" | "111" =>
+                        ALUControl <= "1000";
+                    when others =>
+                        ALUControl <= "0110";
+                end case;
             when "010" =>
                 case funct3 is
                     when "000" =>

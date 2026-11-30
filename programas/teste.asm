@@ -46,6 +46,40 @@ laco:
 	xori  x29, x4, 21
 	xori  x30, x2, -1
 	ori   x0,  x2, 123
+	blt   x13, x2, desvio1
+	jal   x0, erro
+desvio1:
+	blt   x2, x13, erro
+	blt   x2, x2, erro
+	bge   x2, x13, desvio2
+	jal   x0, erro
+desvio2:
+	bge   x2, x2, desvio3
+	jal   x0, erro
+desvio3:
+	bge   x13, x2, erro
+	bltu  x2, x13, desvio4
+	jal   x0, erro
+desvio4:
+	bltu  x13, x2, erro
+	bltu  x2, x2, erro
+	bgeu  x13, x2, desvio5
+	jal   x0, erro
+desvio5:
+	bgeu  x2, x2, desvio6
+	jal   x0, erro
+desvio6:
+	bgeu  x2, x13, erro
+	addi  x31, x0, 0
+	addi  x20, x0, 3
+volta:
+	addi  x31, x31, 1
+	addi  x20, x20, -1
+	blt   x0, x20, volta
+	bge   x20, x0, depois
+	jal   x0, erro
+depois:
+	addi  x31, x31, 10
 fim:
 	jal   x0, fim
 erro:
